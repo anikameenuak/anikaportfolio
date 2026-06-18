@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anika Meenu A.K — AI/ML Engineer</title>
+<meta name="description" content="Portfolio of Anika Meenu A.K — AI/ML Engineer and Software Engineer. NLP, RAG systems, and applied machine learning projects.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink: {
+            900: '#0B0E13',
+            800: '#12161D',
+            700: '#1B212B',
+            600: '#2A3142',
+          },
+          paper: {
+            100: '#ECEEF2',
+            300: '#A9B1C2',
+            500: '#6B7385',
+          },
+          accent: {
+            DEFAULT: '#E8A33D',
+            dark: '#C9842A',
+            light: 'rgba(232,163,61,0.14)',
+          },
+          surface: {
+            subtle: '#12161D',
+          },
+        },
+        fontFamily: {
+          display: ['Poppins', 'sans-serif'],
+          body: ['Inter', 'sans-serif'],
+          mono: ['"JetBrains Mono"', 'monospace'],
+        },
+      },
+    },
+  };
+</script>
+
+<style>
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; animation: none !important; }
+  }
+  *:focus-visible {
+    outline: 2px solid #E8A33D;
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -7px;
+    top: 4px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #E8A33D;
+    border: 2px solid #0B0E13;
+  }
+  .flow-arrow::after {
+    content: '→';
+    margin: 0 0.4rem;
+    color: #6B7385;
+  }
+  .flow-arrow:last-child::after { content: ''; }
+  .status-dot {
+    position: relative;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #E8A33D;
+  }
+  .status-dot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: #E8A33D;
+    animation: statusPulse 2.2s ease-out infinite;
+  }
+  @keyframes statusPulse {
+    0% { transform: scale(1); opacity: 0.6; }
+    100% { transform: scale(2.4); opacity: 0; }
+  }
+  .project-card {
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .project-card:hover {
+    border-color: #E8A33D;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+  }
+</style>
+</head>
+
+<body class="bg-ink-900 text-paper-100 font-body antialiased">
+
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-accent focus:text-ink-900 focus:px-4 focus:py-2 focus:rounded">Skip to content</a>
+
+<!-- NAV -->
+<header class="sticky top-0 z-40 bg-ink-900/90 backdrop-blur border-b border-ink-600">
+  <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+    <a href="#hero" class="flex items-center gap-2 font-display font-semibold text-paper-100">
+      <span class="w-9 h-9 rounded-lg bg-accent text-ink-900 flex items-center justify-center text-sm">AM</span>
+      <span class="hidden sm:inline">Anika Meenu A.K</span>
+    </a>
+
+    <nav class="hidden md:flex items-center gap-8 text-sm text-paper-300">
+      <a href="#about" class="hover:text-accent transition-colors">About</a>
+      <a href="#skills" class="hover:text-accent transition-colors">Skills</a>
+      <a href="#experience" class="hover:text-accent transition-colors">Experience</a>
+      <a href="#projects" class="hover:text-accent transition-colors">Projects</a>
+      <a href="#certifications" class="hover:text-accent transition-colors">Certifications</a>
+      <a href="#contact" class="hover:text-accent transition-colors">Contact</a>
+    </nav>
+
+    <button id="menu-btn" aria-label="Open menu" aria-expanded="false" class="md:hidden p-2 text-paper-300">
+      <svg id="icon-open" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <svg id="icon-close" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+  </div>
+
+  <nav id="mobile-menu" class="hidden md:hidden border-t border-ink-600 bg-ink-900">
+    <div class="px-6 py-4 flex flex-col gap-4 text-sm text-paper-300">
+      <a href="#about" class="mobile-link">About</a>
+      <a href="#skills" class="mobile-link">Skills</a>
+      <a href="#experience" class="mobile-link">Experience</a>
+      <a href="#projects" class="mobile-link">Projects</a>
+      <a href="#certifications" class="mobile-link">Certifications</a>
+      <a href="#contact" class="mobile-link">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section id="hero" class="relative overflow-hidden">
+    <svg aria-hidden="true" class="absolute right-0 top-0 w-1/2 h-full opacity-[0.08] pointer-events-none hidden md:block" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="80" cy="60" r="4" fill="#E8A33D"/>
+      <circle cx="200" cy="40" r="4" fill="#E8A33D"/>
+      <circle cx="320" cy="90" r="4" fill="#E8A33D"/>
+      <circle cx="140" cy="160" r="4" fill="#E8A33D"/>
+      <circle cx="260" cy="180" r="4" fill="#E8A33D"/>
+      <circle cx="60" cy="260" r="4" fill="#E8A33D"/>
+      <circle cx="200" cy="280" r="4" fill="#E8A33D"/>
+      <circle cx="340" cy="250" r="4" fill="#E8A33D"/>
+      <circle cx="120" cy="350" r="4" fill="#E8A33D"/>
+      <circle cx="280" cy="360" r="4" fill="#E8A33D"/>
+      <g stroke="#E8A33D" stroke-width="1.2">
+        <line x1="80" y1="60" x2="200" y2="40"/>
+        <line x1="200" y1="40" x2="320" y2="90"/>
+        <line x1="80" y1="60" x2="140" y2="160"/>
+        <line x1="200" y1="40" x2="140" y2="160"/>
+        <line x1="140" y1="160" x2="260" y2="180"/>
+        <line x1="320" y1="90" x2="260" y2="180"/>
+        <line x1="140" y1="160" x2="60" y2="260"/>
+        <line x1="260" y1="180" x2="200" y2="280"/>
+        <line x1="260" y1="180" x2="340" y2="250"/>
+        <line x1="60" y1="260" x2="120" y2="350"/>
+        <line x1="200" y1="280" x2="120" y2="350"/>
+        <line x1="200" y1="280" x2="280" y2="360"/>
+        <line x1="340" y1="250" x2="280" y2="360"/>
+      </g>
+    </svg>
+
+    <div class="max-w-6xl mx-auto px-6 py-20 md:py-28 grid md:grid-cols-[1.2fr_0.8fr] gap-12 items-center relative">
+      <div>
+        <div class="inline-flex items-center gap-2 mb-5 px-3 py-1.5 rounded-full border border-ink-600 bg-ink-800">
+          <span class="status-dot"></span>
+          <span class="font-mono text-xs text-paper-300">Open to AI/ML &amp; Software Engineer roles</span>
+        </div>
+        <p class="font-mono text-sm uppercase tracking-wide text-accent mb-4">AI/ML Engineer · Software Engineer</p>
+        <h1 class="font-display font-semibold text-4xl md:text-5xl leading-tight text-paper-100 mb-6">
+          Building intelligent AI solutions, LLM applications, and scalable software systems.
+        </h1>
+        <p class="text-paper-300 text-lg leading-relaxed mb-8 max-w-xl">
+          B.E. Electronics and Communication Engineering graduate (CGPA 8.8/10) with hands-on experience building AI/ML, NLP, and generative AI applications — using machine learning, LLMs, RAG pipelines, FastAPI, LangChain, and vector databases.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="#projects" class="px-6 py-3 rounded-lg bg-accent text-ink-900 font-medium hover:bg-accent-dark transition-colors">View projects</a>
+          <!-- Swap href below once resume.pdf is added to the repo root -->
+          <a href="resume.pdf" download class="px-6 py-3 rounded-lg border border-accent text-accent font-medium hover:bg-accent-light transition-colors">Download résumé</a>
+          <a href="#contact" class="px-6 py-3 font-medium text-paper-300 hover:text-accent transition-colors">Get in touch →</a>
+        </div>
+      </div>
+
+      <div class="flex justify-center md:justify-end">
+        <img src="profile.jpg" alt="Anika Meenu A.K" class="w-48 h-48 md:w-56 md:h-56 rounded-full object-cover ring-4 ring-accent-light">
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="bg-surface-subtle py-20 px-6 border-t border-ink-600">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-[280px_1fr] gap-10">
+      <div class="bg-ink-800 rounded-2xl border border-ink-600 p-6">
+        <p class="font-mono text-xs uppercase tracking-wide text-paper-500 mb-2">Education</p>
+        <p class="font-display font-semibold text-paper-100 mb-1">B.E. Electronics &amp; Communication Engineering</p>
+        <p class="text-paper-300 text-sm mb-4">Amrita College of Engineering and Technology</p>
+        <div class="flex justify-between text-sm border-t border-ink-600 pt-4">
+          <span class="text-paper-300">Graduating</span>
+          <span class="font-medium text-paper-100">2026</span>
+        </div>
+        <div class="flex justify-between text-sm pt-2">
+          <span class="text-paper-300">CGPA</span>
+          <span class="font-medium text-paper-100">8.8 / 10</span>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="font-display font-semibold text-2xl md:text-3xl text-paper-100 mb-5">
+          <span class="text-accent">/</span> About
+        </h2>
+        <p class="text-paper-300 leading-relaxed mb-4">
+          I'm an Electronics and Communication Engineering graduate who found my way into AI through Python and a real interest in how machines can understand language and act on it. My final-year project applied machine learning to a hardware problem — classifying indoor air quality from live sensor data — and that mix of embedded systems and ML is what pulled me toward building NLP pipelines, RAG systems, and multi-agent applications.
+        </p>
+        <p class="text-paper-300 leading-relaxed">
+          I'm drawn to projects where I can take a model out of a notebook and into something that runs end-to-end — backend, retrieval, and all.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="py-20 px-6">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="font-display font-semibold text-2xl md:text-3xl text-paper-100 mb-2"><span class="text-accent">/</span> Skills</h2>
+      <p class="text-sm text-paper-500 mb-10">Solid badges are core strengths. Outlined badges are tools I'm actively building depth in.</p>
+
+      <div class="space-y-8">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-wide text-paper-500 mb-3">Programming</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-full bg-accent text-ink-900 text-sm font-medium">Python</span>
+            <span class="px-3 py-1.5 rounded-full bg-accent text-ink-900 text-sm font-medium">SQL</span>
+            <span class="px-3 py-1.5 rounded-full bg-accent text-ink-900 text-sm font-medium">Data Structures &amp; Algorithms</span>
+            <span class="px-3 py-1.5 rounded-full bg-accent text-ink-900 text-sm font-medium">OOP</span>
+          </div>
+        </div>
+
+        <div>
+          <p class="font-mono text-xs uppercase tracking-wide text-paper-500 mb-3">AI / ML</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-full bg-accent text-ink-900 text-sm font-medium">Machine Learning</span>
+            <span class="px-3 py-1.5 rounded-full bg-accent text-ink-900 text-sm font-medium">Deep Learning</span>
+            <span class="px-3 py-1.5 rounded-full bg-accent text-ink-900 text-sm font-medium">NLP</span>
+            <span class="px-3 py-1.5 rounded-full bg-accent text-ink-900 text-sm font-medium">Generative AI</span>
+            <span class="px-3 py-1.5 rounded-full bg-accent text-ink-900 text-sm font-medium">LLMs</span>
+            <span class="px-3 py-1.5 rounded-full bg-accent text-ink-900 text-sm font-medium">RAG Pipelines</span>
+            <span class="px-3 py-1.5 rounded-full bg-accent text-ink-900 text-sm font-medium">Prompt Engineering</span>
+            <span class="px-3 py-1.5 rounded-full bg-accent text-ink-900 text-sm font-medium">Multi-Agent Systems</span>
+          </div>
+        </div>
+
+        <div>
+          <p class="font-mono text-xs uppercase tracking-wide text-paper-500 mb-3">Frameworks &amp; Tools</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-full bg-accent text-ink-900 text-sm font-medium">Scikit-Learn</span>
+            <span class="px-3 py-1.5 rounded-full bg-accent text-ink-900 text-sm font-medium">TensorFlow</span>
+            <span class="px-3 py-1.5 rounded-full border border-accent text-accent text-sm font-medium">PyTorch (exposure)</span>
+            <span class="px-3 py-1.5 rounded-full bg-accent text-ink-900 text-sm font-medium">Pandas</span>
+            <span class="px-3 py-1.5 rounded-full bg-accent text-ink-900 text-sm font-medium">NumPy</span>
+            <span class="px-3 py-1.5 rounded-full bg-accent text-ink-900 text-sm font-medium">LangChain</span>
+            <span class="px-3 py-1.5 rounded-full bg-accent text-ink-900 text-sm font-medium">Streamlit</span>
+            <span class="px-3 py-1.5 rounded-full bg-accent text-ink-900 text-sm font-medium">FastAPI</span>
+          </div>
+        </div>
+
+        <div>
+          <p class="font-mono text-xs uppercase tracking-wide text-paper-500 mb-3">Databases</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-full bg-accent text-ink-900 text-sm font-medium">SQL</span>
+            <span class="px-3 py-1.5 rounded-full bg-accent text-ink-900 text-sm font-medium">FAISS</span>
+            <span class="px-3 py-1.5 rounded-full bg-accent text-ink-900 text-sm font-medium">Vector Databases</span>
+          </div>
+        </div>
+
+        <div>
+          <p class="font-mono text-xs uppercase tracking-wide text-paper-500 mb-3">Cloud</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-full border border-accent text-accent text-sm font-medium">AWS (eager to learn)</span>
+            <span class="px-3 py-1.5 rounded-full border border-accent text-accent text-sm font-medium">Azure (eager to learn)</span>
+            <span class="px-3 py-1.5 rounded-full border border-accent text-accent text-sm font-medium">GCP (learning)</span>
+          </div>
+        </div>
+
+        <div>
+          <p class="font-mono text-xs uppercase tracking-wide text-paper-500 mb-3">Working style</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-full bg-ink-700 border border-ink-600 text-paper-300 text-sm">Problem Solving</span>
+            <span class="px-3 py-1.5 rounded-full bg-ink-700 border border-ink-600 text-paper-300 text-sm">Analytical Thinking</span>
+            <span class="px-3 py-1.5 rounded-full bg-ink-700 border border-ink-600 text-paper-300 text-sm">Team Collaboration</span>
+            <span class="px-3 py-1.5 rounded-full bg-ink-700 border border-ink-600 text-paper-300 text-sm">Adaptability</span>
+            <span class="px-3 py-1.5 rounded-full bg-ink-700 border border-ink-600 text-paper-300 text-sm">Continuous Learning</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="bg-surface-subtle py-20 px-6 border-t border-ink-600">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="font-display font-semibold text-2xl md:text-3xl text-paper-100 mb-10"><span class="text-accent">/</span> Experience</h2>
+
+      <div class="space-y-10 border-l-2 border-ink-600 pl-8">
+
+        <div class="relative timeline-item">
+          <p class="font-mono text-sm text-accent mb-1">Jun 2025 – Jul 2025</p>
+          <h3 class="font-display font-semibold text-paper-100">Full Stack Developer Intern</h3>
+          <p class="text-paper-300 text-sm mb-3">SMEC Automation Pvt Ltd</p>
+          <ul class="list-disc list-outside ml-4 text-paper-300 text-sm space-y-1">
+            <li>Developed Python backend modules and REST API integrations.</li>
+            <li>Delivered features independently within Agile sprint timelines.</li>
+            <li>Resolved API integration issues.</li>
+          </ul>
+        </div>
+
+        <div class="relative timeline-item">
+          <p class="font-mono text-sm text-accent mb-1">Feb 2025</p>
+          <h3 class="font-display font-semibold text-paper-100">Web Development Intern</h3>
+          <p class="text-paper-300 text-sm mb-3">Nestsoft</p>
+          <ul class="list-disc list-outside ml-4 text-paper-300 text-sm space-y-1">
+            <li>Built responsive UI components.</li>
+            <li>Ensured cross-browser compatibility.</li>
+            <li>Applied CSS best practices.</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="py-20 px-6">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="font-display font-semibold text-2xl md:text-3xl text-paper-100 mb-10"><span class="text-accent">/</span> Projects</h2>
+
+      <div class="space-y-8">
+
+        <!-- Project 1 -->
+        <div class="project-card border border-ink-600 bg-ink-800 rounded-2xl p-6 md:p-8">
+          <h3 class="font-display font-semibold text-xl text-paper-100 mb-2">AI Meeting Notes Summarizer &amp; Action Extractor</h3>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="font-mono text-xs px-2.5 py-1 rounded bg-ink-700 border border-ink-600 text-paper-300">Python</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded bg-ink-700 border border-ink-600 text-paper-300">NLP</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded bg-ink-700 border border-ink-600 text-paper-300">GPT-3.5</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded bg-ink-700 border border-ink-600 text-paper-300">FastAPI</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded bg-ink-700 border border-ink-600 text-paper-300">REST API</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded bg-ink-700 border border-ink-600 text-paper-300">Streamlit</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-y-2 mb-4 text-sm">
+            <span class="flow-arrow px-3 py-1 rounded-full bg-accent-light text-accent">Transcript</span>
+            <span class="flow-arrow px-3 py-1 rounded-full bg-accent-light text-accent">GPT-3.5 pipeline</span>
+            <span class="flow-arrow px-3 py-1 rounded-full bg-accent-light text-accent">Summary + action items</span>
+          </div>
+          <p class="text-paper-300 text-sm leading-relaxed mb-5">
+            Built an NLP pipeline that summarizes meeting transcripts and extracts action items using GPT-3.5 with structured prompt templates.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a href="https://kazg3lksqf5svssah3uo2j.streamlit.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium text-ink-900 bg-accent px-4 py-2 rounded-lg hover:bg-accent-dark transition-colors">
+              Live demo
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </a>
+            <a href="https://github.com/anikameenuak/smart-meeting-assistant" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium text-accent border border-accent px-4 py-2 rounded-lg hover:bg-accent-light transition-colors">
+              View on GitHub
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-card border border-ink-600 bg-ink-800 rounded-2xl p-6 md:p-8">
+          <h3 class="font-display font-semibold text-xl text-paper-100 mb-2">AI Multi-Agent RAG System</h3>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="font-mono text-xs px-2.5 py-1 rounded bg-ink-700 border border-ink-600 text-paper-300">Python</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded bg-ink-700 border border-ink-600 text-paper-300">LangGraph</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded bg-ink-700 border border-ink-600 text-paper-300">LangChain</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded bg-ink-700 border border-ink-600 text-paper-300">ChromaDB</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded bg-ink-700 border border-ink-600 text-paper-300">FastAPI</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-y-2 mb-4 text-sm">
+            <span class="flow-arrow px-3 py-1 rounded-full bg-accent-light text-accent">Planner</span>
+            <span class="flow-arrow px-3 py-1 rounded-full bg-accent-light text-accent">Researcher</span>
+            <span class="flow-arrow px-3 py-1 rounded-full bg-accent-light text-accent">Writer</span>
+            <span class="flow-arrow px-3 py-1 rounded-full bg-accent-light text-accent">Critic</span>
+          </div>
+          <p class="text-paper-300 text-sm leading-relaxed mb-5">
+            Built a 4-agent LangGraph pipeline with ChromaDB vector search and a FastAPI backend for end-to-end research and report generation.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a href="https://ai-multiagent-rag-b4v8ge9fallau7mi4mt7az.streamlit.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium text-ink-900 bg-accent px-4 py-2 rounded-lg hover:bg-accent-dark transition-colors">
+              Live demo
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </a>
+            <a href="https://github.com/anikameenuak/AI-MultiAgent-RAG" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium text-accent border border-accent px-4 py-2 rounded-lg hover:bg-accent-light transition-colors">
+              View on GitHub
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="project-card border border-ink-600 bg-ink-800 rounded-2xl p-6 md:p-8">
+          <h3 class="font-display font-semibold text-xl text-paper-100 mb-2">ML-Enabled Indoor Air Quality Monitoring &amp; Control System</h3>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="font-mono text-xs px-2.5 py-1 rounded bg-ink-700 border border-ink-600 text-paper-300">Python</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded bg-ink-700 border border-ink-600 text-paper-300">KNN</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded bg-ink-700 border border-ink-600 text-paper-300">ESP-32</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded bg-ink-700 border border-ink-600 text-paper-300">IoT Sensors</span>
+            <span class="font-mono text-xs px-2.5 py-1 rounded bg-ink-700 border border-ink-600 text-paper-300">GSM</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-y-2 mb-4 text-sm">
+            <span class="flow-arrow px-3 py-1 rounded-full bg-accent-light text-accent">DHT11 / MQ-2 / MQ-6 sensors</span>
+            <span class="flow-arrow px-3 py-1 rounded-full bg-accent-light text-accent">KNN classifier</span>
+            <span class="flow-arrow px-3 py-1 rounded-full bg-accent-light text-accent">Good / Moderate / Poor</span>
+            <span class="flow-arrow px-3 py-1 rounded-full bg-accent-light text-accent">GSM alert</span>
+          </div>
+          <p class="text-paper-300 text-sm leading-relaxed">
+            Built an IoT-based system using ESP-32 with DHT11, MQ-2, and MQ-6 sensors to monitor temperature, humidity, smoke, and gas levels in real time, applying K-Nearest Neighbor classification to categorize air quality and trigger GSM alerts.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certifications" class="bg-surface-subtle py-20 px-6 border-t border-ink-600">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="font-display font-semibold text-2xl md:text-3xl text-paper-100 mb-10"><span class="text-accent">/</span> Certifications</h2>
+      <div class="grid sm:grid-cols-3 gap-6">
+
+        <div class="bg-ink-800 rounded-2xl border border-ink-600 p-6">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-accent mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <p class="font-display font-semibold text-paper-100 mb-1">NPTEL — Internet of Things</p>
+          <p class="text-paper-300 text-sm">Score: 92%</p>
+        </div>
+
+        <div class="bg-ink-800 rounded-2xl border border-ink-600 p-6">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-accent mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <p class="font-display font-semibold text-paper-100 mb-1">NPTEL — Sustainable Development</p>
+          <p class="text-paper-300 text-sm">Score: 90%</p>
+        </div>
+
+        <div class="bg-ink-800 rounded-2xl border border-ink-600 p-6">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-accent mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <p class="font-display font-semibold text-paper-100 mb-1">AI/ML Certification</p>
+          <p class="text-paper-300 text-sm">Trinity Software</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="py-24 px-6">
+    <div class="max-w-2xl mx-auto text-center">
+      <h2 class="font-display font-semibold text-2xl md:text-3xl text-paper-100 mb-3">Let's talk</h2>
+      <p class="text-paper-300 mb-8">Open to AI/ML Engineer and Software Engineer roles. The fastest way to reach me:</p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="mailto:anikameenuakbvpcs@gmail.com" class="px-6 py-3 rounded-lg bg-accent text-ink-900 font-medium hover:bg-accent-dark transition-colors">Email me</a>
+        <a href="https://linkedin.com/in/anikameenuak0502" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-lg border border-accent text-accent font-medium hover:bg-accent-light transition-colors">LinkedIn</a>
+        <a href="https://github.com/anikameenuak" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-lg border border-accent text-accent font-medium hover:bg-accent-light transition-colors">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="bg-ink-800 border-t border-ink-600 py-10 px-6">
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
+    <p><span class="font-display font-semibold text-paper-100">Anika Meenu A.K</span> <span class="text-paper-500">· AI/ML Engineer · Software Engineer</span></p>
+    <p class="text-paper-500">© 2026 Anika Meenu A.K</p>
+  </div>
+</footer>
+
+<script>
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('icon-open');
+  const iconClose = document.getElementById('icon-close');
+
+  menuBtn.addEventListener('click', () => {
+    const isHidden = mobileMenu.classList.contains('hidden');
+    mobileMenu.classList.toggle('hidden');
+    iconOpen.classList.toggle('hidden');
+    iconClose.classList.toggle('hidden');
+    menuBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+  });
+
+  document.querySelectorAll('.mobile-link').forEach((link) => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden');
+      iconOpen.classList.remove('hidden');
+      iconClose.classList.add('hidden');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>
+
+</body>
+</html>
